@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EventStatus {
+  UPCOMING
+  ONSALE
+  SOLDOUT
+  COMPLETED
+}
+
+enum SeatStatus {
+  AVAILABLE
+  SOLD
+}
+
+model Venue {
+  id        String   @id @default(uuid())
+  name      String
+  address   String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  events    Event[]
+
+  @@index([name])
+  @@map("venue")
+}
+
+model Event {
+  id        String      @id @default(uuid())
+  name      String
+  venueId   String      @map("venue_id")
+  status    EventStatus
+  venue     Venue       @relation(fields: [venueId], references: [id])
+  startTime DateTime    @map("start_time")
+  createdAt DateTime    @default(now()) @map("created_at")
+  updatedAt DateTime    @updatedAt @map("updated_at")
+  seats     Seat[]
+
+  @@index([venueId])
+  @@index([status, startTime])
+  @@map("event")
+}
+
+model Seat {
+  id         String     @id @default(uuid())
+  section    String
+  row        String
+  price      Decimal    @db.Decimal(10, 2)
+  seatNumber Int        @map("seat_number")
+  status     SeatStatus
+  eventId    String     @map("event_id")
+  event      Event      @relation(fields: [eventId], references: [id])
+  createdAt  DateTime   @default(now()) @map("created_at")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+
+  @@unique([eventId, section, row, seatNumber])
+  @@index([eventId, status])
+  @@map("seat")
+}
