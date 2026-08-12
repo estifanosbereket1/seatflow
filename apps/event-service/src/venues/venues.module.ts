@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { VenuesService } from './venues.service';
+import { VenueService } from './venues.service';
 import { VenuesController } from './venues.controller';
 
 @Module({
-  providers: [VenuesService],
-  controllers: [VenuesController]
+  providers: [VenueService],
+  controllers: [VenuesController],
 })
 export class VenuesModule {}
