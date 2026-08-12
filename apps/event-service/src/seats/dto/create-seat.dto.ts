@@ -27,10 +27,6 @@ export class CreateSeatDto {
   @IsNotEmpty()
   @IsNumber()
   seatNumber: number;
-
-  @IsNotEmpty()
-  @IsEnum(SeatStatus)
-  status: SeatStatus;
 }
 
 export class CreateSeatsDto {

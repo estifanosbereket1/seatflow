@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
 
 @Injectable()
@@ -10,5 +10,13 @@ export class SeatsService {
     return {
       data: seats,
     };
+  }
+
+  async findOne(id: string) {
+    const seat = await this.db.seat.findUnique({ where: { id } });
+    if (!seat) {
+      throw new NotFoundException('Seat not found');
+    }
+    return { data: seat };
   }
 }

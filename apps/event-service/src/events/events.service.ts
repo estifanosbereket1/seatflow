@@ -29,14 +29,13 @@ export class EventsService {
 
   async createSeatsBulk(createSeatDto: CreateSeatsDto, eventId: string) {
     const bulkSeats = await this.db.seat.createMany({
-      data: createSeatDto.createSeatDto.map((event) => ({
+      data: createSeatDto.createSeatDto.map((seat) => ({
         eventId,
-        ...event,
+        ...seat,
+        status: SeatStatus.AVAILABLE,
       })),
     });
-    return {
-      data: bulkSeats,
-    };
+    return { data: bulkSeats };
   }
 
   async findAvailableSeats(eventId: string) {
