@@ -15,7 +15,7 @@ export class EventsController {
     return this.eventsService.create(createEventDto);
   }
 
-  @Get('events/:id/seats')
+  @Get(':id/seats')
   findAvailableSeats(@Param('id') id: string) {
     return this.eventsService.findAvailableSeats(id);
   }
