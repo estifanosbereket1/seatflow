@@ -3,6 +3,7 @@ import { DatabaseModule } from './database/database.module';
 import { VenuesModule } from './venues/venues.module';
 import { ConfigModule } from '@nestjs/config';
 import { EventsModule } from './events/events.module';
+import { SeatsModule } from './seats/seats.module';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { EventsModule } from './events/events.module';
     DatabaseModule,
     VenuesModule,
     EventsModule,
+    SeatsModule,
   ],
 })
 export class EventServiceModule {}

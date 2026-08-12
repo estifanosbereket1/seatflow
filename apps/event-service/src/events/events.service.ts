@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
 import { CreateEventDto } from './dto/create-event.dto';
 import { SeatStatus } from 'apps/event-service/generated/prisma/enums';
+import { CreateSeatsDto } from '../seats/dto/create-seat.dto';
 
 @Injectable()
 export class EventsService {
@@ -24,6 +25,18 @@ export class EventsService {
   async findAll() {
     const events = await this.db.event.findMany({});
     return events;
+  }
+
+  async createSeatsBulk(createSeatDto: CreateSeatsDto, eventId: string) {
+    const bulkSeats = await this.db.seat.createMany({
+      data: createSeatDto.createSeatDto.map((event) => ({
+        eventId,
+        ...event,
+      })),
+    });
+    return {
+      data: bulkSeats,
+    };
   }
 
   async findAvailableSeats(eventId: string) {
