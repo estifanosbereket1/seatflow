@@ -19,6 +19,15 @@
         "tsConfigPath": "apps/event-service/tsconfig.app.json"
       }
     },
+    "reservation-service": {
+      "type": "application",
+      "root": "apps/reservation-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/reservation-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/reservation-service/tsconfig.app.json"
+      }
+    },
     "shared": {
       "type": "library",
       "root": "libs/shared",

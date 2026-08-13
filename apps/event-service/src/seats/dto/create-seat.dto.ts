@@ -1,8 +1,6 @@
-import { SeatStatus } from 'apps/event-service/generated/prisma/enums';
 import { Type } from 'class-transformer';
 import {
   IsArray,
-  IsEnum,
   IsNotEmpty,
   IsNumber,
   IsString,
