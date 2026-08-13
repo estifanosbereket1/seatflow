@@ -30,4 +30,30 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   getClient(): Redis {
     return this.client;
   }
+
+  async holdSeat({ userId, seatId }: { userId: string; seatId: string }) {
+    const key = `seat:${seatId}`;
+    const result = await this.client.set(key, userId, 'EX', 300, 'NX');
+    if (result == 'OK') {
+      return {
+        success: true,
+      };
+    } else {
+      return null;
+    }
+  }
+
+  private readonly releaseScript = `
+    if redis.call("GET", KEYS[1]) == ARGV[1] then
+      return redis.call("DEL", KEYS[1])
+    else
+      return 0
+    end
+  `;
+
+  async release({ userId, seatId }: { userId: string; seatId: string }) {
+    const key = `seat:${seatId}`;
+    const result = await this.client.eval(this.releaseScript, 1, key, userId);
+    return result === 1 ? { success: true } : null;
+  }
 }
